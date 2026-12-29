@@ -11,6 +11,8 @@
   // can run script is removed before it touches the live DOM: script-capable
   // elements, on* handlers, and javascript:/vbscript:/data: URLs (data: images
   // are kept). Inline styles and <style> blocks stay, so existing layouts work. DOMPurify is used when the host app provides it.
+  // DOMPurify strips <style> by default and moves head-only markup out of the
+  // fragment, so allow the tag and force body parsing to keep homepage layouts.
   const BLOCKED_TAGS = new Set([
     "SCRIPT", "IFRAME", "FRAME", "FRAMESET", "OBJECT", "EMBED", "APPLET", "BASE",
     "META", "LINK", "TEMPLATE", "NOSCRIPT", "PORTAL"
@@ -29,7 +31,11 @@
   function sanitizeHomepageHtml(html, doc) {
     const purifier = typeof window !== "undefined" ? window.DOMPurify : null;
     if (purifier && typeof purifier.sanitize === "function") {
-      return purifier.sanitize(String(html || ""), { ADD_ATTR: ["target"] });
+      return purifier.sanitize(String(html || ""), {
+        ADD_ATTR: ["target"],
+        ADD_TAGS: ["style"],
+        FORCE_BODY: true
+      });
     }
     const template = doc.createElement("template");
     template.innerHTML = String(html || "");
@@ -98,7 +104,7 @@
   host.register({
     id: "homepage",
     name: "Homepage",
-    version: "1.1.1",
+    version: "1.1.2",
     mount(containerEl, helpers) {
       window.homepageHelpers = helpers;
       containerEl.style.display = "none"; // replaces home content, not a topbar widget

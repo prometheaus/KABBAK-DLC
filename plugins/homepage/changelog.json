@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "version": "1.1.2",
+      "date": "2026-12-29",
+      "notes": [
+        "Preserve the homepage's <style> blocks through DOMPurify, so custom homepage layouts render with their intended styling."
+      ]
+    },
+    {
       "version": "1.1.1",
       "date": "2026-12-29",
       "notes": [
