@@ -11,7 +11,7 @@
     return;
   }
 
-  const VERSION = "1.0.7";
+  const VERSION = "1.0.8";
   const VARIANT_STORAGE_KEY = "kabbak-skin-variant-layout-terminal";
 
   const DEFAULT_CONFIG = {
@@ -179,6 +179,7 @@
               <div class="terminal-widgets"></div>
               <button class="terminal-topbar-btn terminal-home-btn" type="button">Home</button>
               <button class="terminal-topbar-btn terminal-settings-btn" type="button">Settings</button>
+              <button class="terminal-topbar-btn terminal-login-btn" type="button">Log in</button>
             </header>
             <div class="terminal-pages"></div>
           </div>
@@ -203,6 +204,7 @@
       const crumbEl = shellEl.querySelector(".terminal-crumb-section");
       const homeBtnEl = shellEl.querySelector(".terminal-home-btn");
       const settingsBtnEl = shellEl.querySelector(".terminal-settings-btn");
+      const loginBtnEl = shellEl.querySelector(".terminal-login-btn");
       const scrimEl = shellEl.querySelector(".terminal-scrim");
 
       let config = { ...DEFAULT_CONFIG, colors: { ...DEFAULT_CONFIG.colors } };
@@ -513,6 +515,10 @@
         if (!window.TaroPageSettings?.openCurrent?.()) {
           ui.openNav("open-settings");
         }
+      });
+      listen(loginBtnEl, "click", () => {
+        closeDrawer();
+        window.openKabbakLogin?.();
       });
       listen(menuBtnEl, "click", () => setDrawer(!drawerOpen));
       listen(drawerCloseEl, "click", () => setDrawer(false));

@@ -64,11 +64,18 @@
       return;
     }
     try {
-      const url = helpers?.assetUrl(HOMEPAGE_FILE);
-      if (!url) return;
-      const response = await fetch(url, { cache: "no-store" });
-      if (!response.ok) return;
-      const html = await response.text();
+      let html = "";
+      if (typeof helpers?.requestBlob === "function") {
+        const pluginName = String(helpers?.pluginName || "homepage").trim() || "homepage";
+        const blob = await helpers.requestBlob("GET", `/api/v1/plugins/${encodeURIComponent(pluginName)}/${HOMEPAGE_FILE}`);
+        html = await blob.text();
+      } else {
+        const url = helpers?.assetUrl(HOMEPAGE_FILE);
+        if (!url) return;
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) return;
+        html = await response.text();
+      }
       if (!String(html || "").trim()) return;
       container.innerHTML = sanitizeHomepageHtml(html, document);
     } catch (_error) {
@@ -91,7 +98,7 @@
   host.register({
     id: "homepage",
     name: "Homepage",
-    version: "1.0.0",
+    version: "1.1.1",
     mount(containerEl, helpers) {
       window.homepageHelpers = helpers;
       containerEl.style.display = "none"; // replaces home content, not a topbar widget

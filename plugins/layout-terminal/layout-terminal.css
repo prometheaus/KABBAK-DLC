@@ -1,6 +1,15 @@
 /* layout-terminal — pwn.watch-inspired terminal chrome.
    The app's pages are untouched; only the shell, sidebar, and top bar change. */
 
+html[data-plugin-skin="layout-terminal"] .terminal-sidebar-foot {
+  border-top: 0;
+  padding-top: 0;
+}
+
+html[data-plugin-skin="layout-terminal"] .terminal-foot-note {
+  display: none;
+}
+
 html[data-plugin-skin="layout-terminal"],
 html[data-plugin-skin="layout-terminal"] body {
   height: 100%;
@@ -401,10 +410,7 @@ html[data-plugin-skin="layout-terminal"] .plugin-ui-shell #home-welcome {
 }
 
 .terminal-foot-note {
-  color: var(--terminal-dim);
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+display: none;
 }
 
 /* --- Workspace + top bar -------------------------------------------------- */
@@ -465,6 +471,17 @@ html[data-plugin-skin="layout-terminal"] .plugin-ui-shell #home-welcome {
 .terminal-icon-btn:hover:not(:disabled) {
   border-color: var(--terminal-line);
   background: var(--terminal-raised);
+  color: var(--terminal-text-bright);
+}
+
+.terminal-login-btn {
+  border-color: color-mix(in srgb, var(--terminal-accent) 45%, var(--terminal-line));
+  color: var(--terminal-accent);
+}
+
+.terminal-login-btn:hover {
+  border-color: var(--terminal-accent);
+  background: color-mix(in srgb, var(--terminal-accent) 14%, var(--terminal-raised));
   color: var(--terminal-text-bright);
 }
 

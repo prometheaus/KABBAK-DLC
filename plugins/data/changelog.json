@@ -1,0 +1,137 @@
+{
+  "entries": [
+    {
+      "version": "1.11.0",
+      "date": "2026-10-30",
+      "notes": [
+        "Path letters no longer overlap each other or the spheres: the diagram is wider and each letter has its own position along its line.",
+        "The positions were solved so all 22 letters clear both every other letter and every sephirah, then verified in the browser (0 overlaps)."
+      ]
+    },
+    {
+      "version": "1.10.0",
+      "date": "2026-10-30",
+      "notes": [
+        "Removed the sephirah names printed on the tree; each sphere is identified by its number (hovering shows the name).",
+        "Malkuth sits lower, so the path letter between Yesod and Malkuth no longer overlaps either sphere.",
+        "Da'ath keeps its circle and note, without a printed label."
+      ]
+    },
+    {
+      "version": "1.9.3",
+      "date": "2026-10-30",
+      "notes": [
+        "Removed all viewport-unit sizing (100vw) from the page. In the terminal skin the window is wider than the content column, so those units pushed the page underneath the sidebar and cut off its left edge.",
+        "The page now fills exactly the area the host gives it and touches nothing else: no rewriting of the host's layout container.",
+        "Fixes the hidden/cut-off key list and the search box under the tree."
+      ]
+    },
+    {
+      "version": "1.9.2",
+      "date": "2026-10-30",
+      "notes": [
+        "Key list text is no longer clipped: the page no longer rewrites the host layout container's width or padding, which was shifting the left column off-screen in split views.",
+        "The page stays inside the visible area even when the layout viewport is wider than the window.",
+        "Less top padding and more headroom in the diagram, so Kether and the top row of letters are visible without scrolling."
+      ]
+    },
+    {
+      "version": "1.9.1",
+      "date": "2026-10-30",
+      "notes": [
+        "The Tree of Life is centred inside its column instead of hugging the left edge, capped at 560px so it stays readable rather than stretching."
+      ]
+    },
+    {
+      "version": "1.9.0",
+      "date": "2026-10-30",
+      "notes": [
+        "True 50/50 split: the tree takes exactly half the page and the tables the other half at every width.",
+        "The page now forces itself to 100% width and full-bleed, so a narrower or centred wrapper in the host (skin, layout, side panel) can no longer leave margins around it.",
+        "The Tree of Life diagram is drawn to fill its half exactly; its labels scale with the panel.",
+        "Columns stack only below ~700px, where a 50/50 split would leave the tables unreadable."
+      ]
+    },
+    {
+      "version": "1.8.0",
+      "date": "2026-10-30",
+      "notes": [
+        "The Tree of Life diagram is 1.5x bigger: larger sephirah circles, letter badges, node numbers and sephirah names, with the viewBox grown so nothing is clipped.",
+        "Middle-pillar names sit beside their circles (alternating sides) so they no longer disappear under the path badges, with a thin outline where a line runs behind them."
+      ]
+    },
+    {
+      "version": "1.7.0",
+      "date": "2026-10-30",
+      "notes": [
+        "Full-width layout that adapts to the real page area instead of the browser window, so it fills the screen on a big monitor and shrinks cleanly on smaller ones or under browser zoom.",
+        "Removed all viewport-unit sizing (vw): it drifted from the visible width when the page was zoomed or the window was narrow, which showed up as dead space on both sides.",
+        "Tree panel scales with its column (up to 420px on wide screens, smaller on laptops, stacked on phones).",
+        "The table rows can no longer widen the page, so horizontal scroll and off-centre panels cannot happen."
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-10-30",
+      "notes": [
+        "Edge-to-edge layout: the tree panel is pinned to the left edge and the tables run to the right edge, with no centred column or side margins.",
+        "The 777 wordmark moved into the table header so the sidebar starts with the tree.",
+        "The sidebar is now a full-height panel with a divider instead of a floating card."
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-10-30",
+      "notes": [
+        "Bigger reading size: value text 16px, row labels 14px, key list 14px, headings scaled up.",
+        "The tree is now drawn at 330px on desktop (it used to shrink to fit its column), inside a wider sidebar.",
+        "Edge-to-edge layout: only a small gutter on each side instead of large margins.",
+        "The tables paint immediately from the embedded data, so a slow or failed config request can no longer leave the page blank."
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-10-30",
+      "notes": [
+        "The page now fills the whole content area instead of a centred column: the sidebar steps between 250 and 340px and the tables take every remaining pixel.",
+        "Set config.json \"wide\": false to go back to the narrower centred layout."
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-10-30",
+      "notes": [
+        "The tables now ship inside the plugin script itself, so the page needs no second request and no API asset route \u2014 it cannot fail to load its data.",
+        "The host injects plugins from a blob: URL, which made every relative data path resolve against the GUI origin; that is gone entirely.",
+        "Search moved into the left column (typing no longer scrolls you away from the filtered table), box-sizing fixed so the phone layout no longer overflows, and the tree is drawn with a middle-pillar spine so Da'ath is not buried under crossing paths.",
+        "New liber-777.template.js: data/build-liber-777.py regenerates liber-777.js from it, so the generator can be re-run safely."
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-10-30",
+      "notes": [
+        "Data loading no longer guesses URLs from the entry script, which the host injects as a blob: URL (that resolution pointed at the GUI origin and failed).",
+        "The data location is now taken from the installed plugin's own entry path in the host catalogue, then falls back to the API routes and finally to same-origin files.",
+        "Data scripts are fetched and parsed rather than injected, so a wrong origin returns a clean 404 instead of a console MIME error."
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-10-30",
+      "notes": [
+        "Table data now loads from a script file (data/liber-777.js) instead of a JSON fetch, so the page works without the plugin-asset route.",
+        "JSON stays in the folder for tooling and inspection."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-10-30",
+      "notes": [
+        "New 777 page: clickable Tree of Life on the left, complete Liber 777 correspondence tables on the right.",
+        "Table data from the open_777 data set (MIT), transcribed from Liber 777 (1909, public domain).",
+        "Search box filters the current key and lists every key that contains the term; full table toggle shows all 35 columns."
+      ]
+    }
+  ]
+}

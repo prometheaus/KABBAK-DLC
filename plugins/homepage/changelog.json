@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "version": "1.1.1",
+      "date": "2026-12-29",
+      "notes": [
+        "Homepage HTML is now loaded through the authenticated plugin fetch helper, so it still renders when media tokens are not available yet."
+      ]
+    },
+    {
       "version": "1.1.0",
       "date": "2026-08-24",
       "notes": [

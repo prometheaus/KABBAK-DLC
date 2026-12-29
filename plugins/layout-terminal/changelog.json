@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "version": "1.0.8",
+      "date": "2026-12-29",
+      "notes": [
+        "Added a Log in button to the terminal top bar for guests. It opens the account sign-in/create-account dialog and is hidden when a personal account is signed in."
+      ]
+    },
+    {
       "version": "1.0.7",
       "date": "2026-10-28",
       "notes": [
